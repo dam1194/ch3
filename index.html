@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Infrastructure MCQ - Final Exam Prep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: {
+                            850: '#1f2937',
+                            900: '#111827',
+                            950: '#030712',
+                        },
+                        primary: {
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        },
+                        accent: {
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.3s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(10px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(75, 85, 99, 0.3);
+        }
+        
+        .option-card {
+            transition: all 0.2s ease;
+        }
+        
+        .option-card:hover:not(.disabled) {
+            transform: translateX(4px);
+            border-color: #3b82f6;
+        }
+        
+        .option-card.selected {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+        }
+        
+        .option-card.correct {
+            background: rgba(34, 197, 94, 0.15);
+            border-color: #22c55e;
+        }
+        
+        .option-card.incorrect {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: #ef4444;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        .mesh-bg {
+            background-color: #030712;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 mesh-bg min-h-screen">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full glass-panel z-50 border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent">
+                        Cloud Infrastructure MCQ
+                    </h1>
+                    <p class="text-xs text-gray-400">Chapter 3 - Final Exam Preparation</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-900 border border-gray-800">
+                    <span class="text-sm text-gray-400">Progress:</span>
+                    <span class="text-sm font-semibold text-primary-400" id="progress-text">0/50</span>
+                </div>
+                <div class="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-900 border border-gray-800">
+                    <span class="text-sm text-gray-400">Score:</span>
+                    <span class="text-sm font-semibold text-green-400" id="score-text">0%</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="w-full h-1 bg-gray-800">
+            <div id="progress-bar" class="h-full progress-bar transition-all duration-300" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-8 px-4 max-w-4xl mx-auto">
+        
+        <!-- Mode Selection -->
+        <div id="mode-selection" class="min-h-[60vh] flex flex-col items-center justify-center animate-fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 glow-text">Ready to Master Cloud Infrastructure?</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Comprehensive MCQ practice covering AWS, Google Cloud, Microsoft Azure, 
+                    private clouds, energy efficiency, and security concepts.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 w-full max-w-2xl">
+                <button onclick="startQuiz('practice')" class="group relative p-8 rounded-2xl glass-panel border border-gray-700 hover:border-primary-500 transition-all duration-300 hover:transform hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary-600/20 to-accent-600/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 rounded-2xl bg-primary-500/20 flex items-center justify-center mb-4 mx-auto">
+                            <svg class="w-8 h-8 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Practice Mode</h3>
+                        <p class="text-gray-400 text-sm">Learn with immediate feedback and explanations</p>
+                    </div>
+                </button>
+
+                <button onclick="startQuiz('exam')" class="group relative p-8 rounded-2xl glass-panel border border-gray-700 hover:border-accent-500 transition-all duration-300 hover:transform hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-br from-accent-600/20 to-primary-600/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 rounded-2xl bg-accent-500/20 flex items-center justify-center mb-4 mx-auto">
+                            <svg class="w-8 h-8 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Exam Mode</h3>
+                        <p class="text-gray-400 text-sm">Simulated exam with results at the end</p>
+                    </div>
+                </button>
+            </div>
+
+            <div class="mt-8 flex gap-4 text-sm text-gray-500">
+                <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                    50 Questions
+                </span>
+                <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                    Based on Chapter 3
+                </span>
+                <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                    Marinescu Textbook
+                </span>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="hidden animate-fade-in">
+            
+            <!-- Question Card -->
+            <div class="glass-panel rounded-2xl p-6 md:p-8 mb-6 border border-gray-800">
+                <div class="flex items-start justify-between mb-6">
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-primary-500/20 text-primary-400 border border-primary-500/30" id="question-category">
+                        Category
+                    </span>
+                    <span class="text-sm text-gray-500" id="question-number">Question 1/50</span>
+                </div>
+
+                <h3 class="text-xl md:text-2xl font-semibold mb-8 leading-relaxed" id="question-text">
+                    Loading question...
+                </h3>
+
+                <div class="space-y-3" id="options-container">
+                    <!-- Options will be injected here -->
+                </div>
+
+                <!-- Explanation Panel -->
+                <div id="explanation-panel" class="hidden mt-6 p-6 rounded-xl bg-gray-900/50 border border-gray-700 animate-slide-up">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-primary-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-primary-400 mb-2">Explanation</h4>
+                            <p class="text-gray-300 leading-relaxed" id="explanation-text"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex items-center justify-between">
+                <button onclick="previousQuestion()" id="prev-btn" class="px-6 py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                    Previous
+                </button>
+                
+                <button onclick="nextQuestion()" id="next-btn" class="px-6 py-3 rounded-xl bg-primary-600 hover:bg-primary-500 text-white font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                    Next Question
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="hidden min-h-[60vh] flex flex-col items-center justify-center animate-fade-in">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 max-w-2xl w-full text-center border border-gray-800">
+                <div class="w-24 h-24 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center mx-auto mb-6">
+                    <span class="text-3xl font-bold text-white" id="final-score">85%</span>
+                </div>
+                
+                <h2 class="text-3xl font-bold mb-2">Quiz Completed!</h2>
+                <p class="text-gray-400 mb-8" id="result-message">Great job! You've mastered the cloud infrastructure concepts.</p>
+
+                <div class="grid grid-cols-3 gap-4 mb-8">
+                    <div class="p-4 rounded-xl bg-gray-900 border border-gray-800">
+                        <div class="text-2xl font-bold text-green-400" id="correct-count">42</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-wider mt-1">Correct</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-gray-900 border border-gray-800">
+                        <div class="text-2xl font-bold text-red-400" id="incorrect-count">8</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-wider mt-1">Incorrect</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-gray-900 border border-gray-800">
+                        <div class="text-2xl font-bold text-primary-400" id="total-count">50</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-wider mt-1">Total</div>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 justify-center">
+                    <button onclick="restartQuiz()" class="px-8 py-3 rounded-xl bg-primary-600 hover:bg-primary-500 text-white font-medium transition-colors">
+                        Try Again
+                    </button>
+                    <button onclick="reviewAnswers()" class="px-8 py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 font-medium transition-colors">
+                        Review Answers
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Comprehensive Question Bank based on Chapter 3
+        const questions = [
+            // AWS Infrastructure & Regions
+            {
+                category: "AWS Infrastructure",
+                question: "Which company is considered a pioneer in Infrastructure-as-a-Service (IaaS)?",
+                options: ["Google", "Microsoft", "Amazon", "IBM"],
+                correct: 2,
+                explanation: "Amazon is a pioneer in Infrastructure-as-a-Service (IaaS) with AWS launched in 2006."
+            },
+            {
+                category: "AWS Infrastructure",
+                question: "What is an availability zone in AWS?",
+                options: ["A geographic area containing multiple regions", "A data center consisting of a large number of compute and storage servers", "A network connection between regions", "A type of EC2 instance"],
+                correct: 1,
+                explanation: "An availability zone is a data center consisting of a large number of compute and storage servers. Multiple availability zones are interconnected by high-speed networks within a region."
+            },
+            {
+                category: "AWS Infrastructure",
+                question: "How do AWS regions communicate with each other?",
+                options: ["Through high-speed internal networks", "Through the Internet", "Through dedicated fiber optics only", "They do not communicate"],
+                correct: 1,
+                explanation: "Regions do not share resources and communicate through the Internet."
+            },
+            {
+                category: "AWS Infrastructure",
+                question: "Which AWS region is marked as 'Low cost region' in the textbook?",
+                options: ["US West (N. California)", "US East (N. Virginia)", "US West (Oregon)", "Asia Pacific (Tokyo)"],
+                correct: 2,
+                explanation: "According to the textbook's cost map, US West (Oregon) and US East (N. Virginia) are marked as low cost regions (green stars)."
+            },
+            {
+                category: "AWS Infrastructure",
+                question: "Which region is categorized as 'Very high cost region'?",
+                options: ["EU (Ireland)", "Asia Pacific (Singapore)", "South America (San Paulo)", "US West (Oregon)"],
+                correct: 2,
+                explanation: "South America (San Paulo) is marked as a very high cost region (red star) in the textbook's AWS region cost map."
+            },
+
+            // EC2 and Instances
+            {
+                category: "EC2 & Instances",
+                question: "What is an EC2 instance?",
+                options: ["A physical server in AWS", "A virtual server with specified resources", "A storage bucket", "A database service"],
+                correct: 1,
+                explanation: "An instance is a virtual server with a well-specified set of resources including CPU cycles, main memory, secondary storage, communication and I/O capabilities."
+            },
+            {
+                category: "EC2 & Instances",
+                question: "What IP address is used for internal communication within the EC2 network?",
+                options: ["Public IP address", "Private IP address", "Elastic IP address", "Static IP address"],
+                correct: 1,
+                explanation: "When launched, an instance is provided with a DNS name that maps to a private IP address for internal communication within the internal EC2 communication network."
+            },
+            {
+                category: "EC2 & Instances",
+                question: "What happens to a public IP address when an EC2 instance is stopped?",
+                options: ["It is retained permanently", "It is released and a new one assigned on restart", "It is converted to an elastic IP", "Nothing happens"],
+                correct: 1,
+                explanation: "The public IP address is assigned for the lifetime of an instance. When stopped, it is released."
+            },
+            {
+                category: "EC2 & Instances",
+                question: "What is an Elastic IP address?",
+                options: ["A dynamic IP that changes every hour", "A static public IP address allocated from the available pool", "A private IP for internal use only", "An IP that automatically scales with traffic"],
+                correct: 1,
+                explanation: "An elastic IP address is a static public IP address allocated to an instance from the available pool of the availability zone. It is not released when the instance is stopped."
+            },
+            {
+                category: "EC2 & Instances",
+                question: "What does NAT stand for in AWS networking?",
+                options: ["Network Access Transfer", "Network Address Translation", "Node Allocation Table", "Network Authentication Token"],
+                correct: 1,
+                explanation: "Network Address Translation (NAT) maps external IP addresses to internal ones."
+            },
+            {
+                category: "EC2 & Instances",
+                question: "Which instance type is the default in AWS?",
+                options: ["Micro", "Small", "Medium", "Large"],
+                correct: 1,
+                explanation: "Small is the default instance type among the standard instances (micro, small, large, extra large)."
+            },
+            {
+                category: "EC2 & Instances",
+                question: "What does AMI stand for?",
+                options: ["Amazon Machine Instance", "Amazon Machine Image", "Automated Machine Interface", "Advanced Memory Integration"],
+                correct: 1,
+                explanation: "AMI stands for Amazon Machine Image. EC2 instances boot from an AMI that is digitally signed and stored in S3."
+            },
+            {
+                category: "EC2 & Instances",
+                question: "What is a CU in AWS terminology?",
+                options: ["Compute Unit", "Control Unit", "Cache Unit", "Cloud Unit"],
+                correct: 0,
+                explanation: "CU stands for Compute Units, which measure the computing power of each virtual system running the instance."
+            },
+
+            // AWS Storage Services
+            {
+                category: "AWS Storage",
+                question: "What is the maximum object size in Amazon S3?",
+                options: ["1 GB", "5 GB", "5 TB", "Unlimited"],
+                correct: 2,
+                explanation: "S3 is designed to store large objects ranging in size from 1 byte to 5 TB."
+            },
+            {
+                category: "AWS Storage",
+                question: "Which AWS storage service does NOT support primitives to copy, rename, or move objects between buckets?",
+                options: ["EBS", "S3", "SimpleDB", "Glacier"],
+                correct: 1,
+                explanation: "S3 supports a minimal set of functions: write, read, and delete. It does not support primitives to copy, rename, or move an object from one bucket to another."
+            },
+            {
+                category: "AWS Storage",
+                question: "What is ETag in S3?",
+                options: ["A version control tag", "The MD5 hash of the object", "An encryption key", "A bucket identifier"],
+                correct: 1,
+                explanation: "S3 computes the MD5 of every object written and returns it in a field called ETag. Users can compare this with their own MD5 computation to verify data integrity."
+            },
+            {
+                category: "AWS Storage",
+                question: "What is the range of volume sizes for EBS?",
+                options: ["1 MB - 1 TB", "1 GB - 1 TB", "1 GB - 16 TB", "10 GB - 100 TB"],
+                correct: 1,
+                explanation: "EBS volumes range from 1 GB to 1 TB and appear to applications as raw, unformatted, and reliable physical disks."
+            },
+            {
+                category: "AWS Storage",
+                question: "Can an EBS volume be shared among multiple EC2 instances simultaneously?",
+                options: ["Yes, always", "Yes, but only in the same availability zone", "No, it cannot be shared among multiple instances", "Only if using provisioned IOPS"],
+                correct: 2,
+                explanation: "An EC2 instance may mount multiple volumes, but a volume cannot be shared among multiple instances."
+            },
+            {
+                category: "AWS Storage",
+                question: "What type of data store is SimpleDB?",
+                options: ["Relational database", "Non-relational data store", "Object storage", "Block storage"],
+                correct: 1,
+                explanation: "SimpleDB is a non-relational data store that supports store and query functions traditionally provided only by relational databases."
+            },
+            {
+                category: "AWS Storage",
+                question: "Where are EBS volumes automatically replicated?",
+                options: ["Across all regions", "Within each availability zone", "Only to S3", "To Glacier"],
+                correct: 1,
+                explanation: "EBS volumes are grouped together in Availability Zones and are automatically replicated in each zone."
+            },
+
+            // AWS Services & Communication
+            {
+                category: "AWS Services",
+                question: "What is the primary purpose of Amazon SQS?",
+                options: ["Data storage", "Message queuing for communication between instances", "Load balancing", "DNS management"],
+                correct: 1,
+                explanation: "Simple Queue Service (SQS) allows multiple EC2 instances to communicate with one another using hosted message queues accessed through SOAP and Query interfaces."
+            },
+            {
+                category: "AWS Services",
+                question: "What happens to an SQS message if processing fails?",
+                options: ["It is deleted immediately", "The lock expires and the message becomes available again", "It moves to a dead letter queue automatically", "It is retained for 30 days only"],
+                correct: 1,
+                explanation: "A received message is 'locked' during processing; if processing fails, the lock expires and the message is available again."
+            },
+            {
+                category: "AWS Services",
+                question: "What is the data collection interval for CloudWatch Basic Monitoring?",
+                options: ["1 minute", "5 minutes", "15 minutes", "1 hour"],
+                correct: 1,
+                explanation: "Basic Monitoring is free of charge and collects data at five-minute intervals for up to seven metrics."
+            },
+            {
+                category: "AWS Services",
+                question: "What is CloudFormation used for?",
+                options: ["Weather forecasting", "Creating a stack describing infrastructure for an application", "Content delivery", "Database migration"],
+                correct: 1,
+                explanation: "CloudFormation allows the creation of a stack describing the infrastructure for an application."
+            },
+            {
+                category: "AWS Services",
+                question: "Which service handles automatic deployment, capacity provisioning, load balancing, auto-scaling, and monitoring?",
+                options: ["CloudFormation", "Elastic Beanstalk", "CloudFront", "Route 53"],
+                correct: 1,
+                explanation: "Elastic Beanstalk handles automatically the deployment, capacity provisioning, load balancing, auto-scaling, and monitoring functions."
+            },
+            {
+                category: "AWS Services",
+                question: "What is Route 53?",
+                options: ["A load balancer", "A low-latency DNS service", "A database service", "A monitoring tool"],
+                correct: 1,
+                explanation: "Route 53 is a low-latency DNS service used to manage user's DNS public records."
+            },
+            {
+                category: "AWS Services",
+                question: "What does EMR stand for?",
+                options: ["Elastic Memory Resource", "Elastic MapReduce", "Extended Memory Runtime", "Elastic Monitoring Resource"],
+                correct: 1,
+                explanation: "Elastic MapReduce (EMR) supports processing of large amounts of data using a hosted Hadoop running on EC2."
+            },
+            {
+                category: "AWS Services",
+                question: "What is the purpose of ElastiCache?",
+                options: ["Permanent data storage", "In-memory caching for faster data retrieval", "Database backup", "Content compression"],
+                correct: 1,
+                explanation: "ElastiCache enables web applications to retrieve data from a managed in-memory caching system rather than a much slower disk-based database."
+            },
+
+            // Google Cloud Services
+            {
+                category: "Google Cloud",
+                question: "What is Google's primary focus in cloud computing?",
+                options: ["IaaS only", "SaaS and PaaS", "Private clouds only", "Hybrid clouds"],
+                correct: 1,
+                explanation: "Google's efforts are focused on Software-as-a-Service (SaaS) and Platform-as-a-Service (PaaS)."
+            },
+            {
+                category: "Google Cloud",
+                question: "What is Google AppEngine?",
+                options: ["An IaaS service", "A developer platform hosted on Google infrastructure", "A storage service", "A DNS service"],
+                correct: 1,
+                explanation: "AppEngine is a developer platform hosted on Google infrastructure, initially supporting Python with Java added later."
+            },
+            {
+                category: "Google Cloud",
+                question: "What query language can be used with Google AppEngine database?",
+                options: ["SQL", "GQL (Google Query Language)", "NoSQL only", "GraphQL"],
+                correct: 1,
+                explanation: "The database for code development can be accessed with GQL (Google Query Language) with a SQL-like syntax."
+            },
+            {
+                category: "Google Cloud",
+                question: "Which of the following is a SaaS service from Google?",
+                options: ["AppEngine", "Google Docs", "Google Co-op", "Google Base"],
+                correct: 1,
+                explanation: "Google Docs is a web-based software for building text documents, spreadsheets, and presentations - a SaaS offering."
+            },
+
+            // Microsoft Azure
+            {
+                category: "Microsoft Azure",
+                question: "What are the three components of Windows Azure?",
+                options: ["Compute, Storage, Network", "Compute, Storage, Fabric Controller", "VMs, Containers, Serverless", "IaaS, PaaS, SaaS"],
+                correct: 1,
+                explanation: "Windows Azure has 3 components: Compute (provides computation environment), Storage (for scalable storage), and Fabric Controller (deploys, manages, and monitors applications)."
+            },
+            {
+                category: "Microsoft Azure",
+                question: "What is SQL Azure?",
+                options: ["A NoSQL database", "A cloud-based version of SQL Server", "A query optimization tool", "A data warehouse"],
+                correct: 1,
+                explanation: "SQL Azure is a cloud-based version of the SQL Server."
+            },
+            {
+                category: "Microsoft Azure",
+                question: "What was Azure AppFabric formerly known as?",
+                options: [".NET Services", "Azure Services", "Microsoft Fabric", "Cloud Services"],
+                correct: 0,
+                explanation: "Azure AppFabric, formerly .NET Services, is a collection of services for cloud applications."
+            },
+
+            // Private Clouds & Open Source
+            {
+                category: "Private Clouds",
+                question: "Which open-source platform is considered an open-source counterpart of Amazon's EC2?",
+                options: ["OpenNebula", "Nimbus", "Eucalyptus", "OpenStack"],
+                correct: 2,
+                explanation: "Eucalyptus can be regarded as an open-source counterpart of Amazon's EC2."
+            },
+            {
+                category: "Private Clouds",
+                question: "Which private cloud solution is based on Globus software for scientific applications?",
+                options: ["Eucalyptus", "OpenNebula", "Nimbus", "CloudStack"],
+                correct: 2,
+                explanation: "Nimbus is a cloud solution for scientific applications based on Globus software."
+            },
+            {
+                category: "Private Clouds",
+                question: "What is the Storage Service component in Eucalyptus called?",
+                options: ["S3-Compatible", "Walrus", "EBS-Clone", "CloudStore"],
+                correct: 1,
+                explanation: "Storage Service (Walrus) provides persistent storage similar to S3, allowing users to store objects in buckets."
+            },
+            {
+                category: "Private Clouds",
+                question: "Which VMMs (Virtual Machine Monitors) does Eucalyptus support?",
+                options: ["VMware only", "Xen, KVM, and VMware", "Hyper-V only", "VirtualBox only"],
+                correct: 1,
+                explanation: "Eucalyptus Virtual Machines run under several VMMs including Xen, KVM, and VMware."
+            },
+            {
+                category: "Private Clouds",
+                question: "What is a characteristic of OpenNebula's architecture?",
+                options: ["Fully distributed", "Centralized with users logging into the head node", "Peer-to-peer only", "Serverless"],
+                correct: 1,
+                explanation: "Open-Nebula is a private cloud with users actually logging into the head node to access cloud functions. The system is centralized."
+            },
+
+            // Cloud Interoperability & Lock-in
+            {
+                category: "Cloud Interoperability",
+                question: "What is vendor lock-in in cloud computing?",
+                options: ["Being forced to use only open-source software", "Difficulty switching providers due to data transfer costs and proprietary formats", "Having to use multiple cloud providers", "Being locked out of your account"],
+                correct: 1,
+                explanation: "Switching to another provider could be very costly due to the large volume of data to be transferred and proprietary formats, creating vendor lock-in."
+            },
+            {
+                category: "Cloud Interoperability",
+                question: "What is the Intercloud?",
+                options: ["A single cloud provider with multiple data centers", "A federation of clouds that cooperate to provide better user service", "The Internet itself", "A type of private cloud"],
+                correct: 1,
+                explanation: "An Intercloud is a federation of clouds that cooperate to provide a better user service."
+            },
+            {
+                category: "Cloud Interoperability",
+                question: "Why is an Intercloud not likely feasible at this time?",
+                options: ["Too expensive", "No standards for storage or processing, different delivery models, and security concerns", "Lack of interest from users", "Insufficient bandwidth"],
+                correct: 1,
+                explanation: "There are no standards for either storage or processing, clouds are based on different delivery models, and security is a major concern."
+            },
+            {
+                category: "Cloud Interoperability",
+                question: "What solution can mitigate vendor lock-in risks?",
+                options: ["Using only one provider forever", "Replicating data to multiple cloud service providers", "Avoiding cloud services entirely", "Using only free tiers"],
+                correct: 1,
+                explanation: "A solution is to replicate the data to multiple cloud service providers, similar to data replication in RAID systems."
+            },
+
+            // Energy & Environment
+            {
+                category: "Energy Efficiency",
+                question: "What percentage of all electricity consumption did U.S. data centers consume in 2006?",
+                options: ["0.5%", "1.5%", "5%", "10%"],
+                correct: 1,
+                explanation: "In 2006, the 6,000 data centers in the U.S consumed 61×10^9 KWh of energy, 1.5% of all electricity consumption."
+            },
+            {
+                category: "Energy Efficiency",
+                question: "What is an energy-proportional system?",
+                options: ["A system that uses the same power regardless of load", "A system that consumes no power when idle and scales gradually with load", "A system powered only by renewable energy", "A system with fixed power consumption"],
+                correct: 1,
+                explanation: "An energy-proportional system consumes no power when idle, very little power under a light load, and gradually more power as the load increases."
+            },
+            {
+                category: "Energy Efficiency",
+                question: "What is the typical CPU utilization range for a Google cluster?",
+                options: ["70-90%", "10-50%", "90-100%", "0-10%"],
+                correct: 1,
+                explanation: "A typical Google cluster spends most of its time within the 10-50% CPU utilization range, indicating a mismatch between server workload profile and server energy efficiency."
+            },
+            {
+                category: "Energy Efficiency",
+                question: "How much faster has supercomputer performance increased compared to operating efficiency (1998-2007)?",
+                options: ["Same rate", "2 times faster", "3.5 times faster", "10 times faster"],
+                correct: 2,
+                explanation: "The performance of supercomputers has increased 3.5 times faster than their operating efficiency – 7,000% versus 2,000% during the period 1998-2007."
+            },
+            {
+                category: "Energy Efficiency",
+                question: "What is the operating efficiency of a system measured by?",
+                options: ["Performance per dollar", "Performance per Watt of power", "Performance per hour", "Performance per core"],
+                correct: 1,
+                explanation: "Operating efficiency of a system is captured by the performance per Watt of power."
+            },
+
+            // Security & SLA
+            {
+                category: "Security & SLA",
+                question: "What does SLA stand for?",
+                options: ["System Level Architecture", "Service Level Agreement", "Security Layer Access", "Software License Agreement"],
+                correct: 1,
+                explanation: "SLA stands for Service Level Agreement - a negotiated contract between the customer and Cloud Service Provider."
+            },
+            {
+                category: "Security & SLA",
+                question: "In the IaaS model, who is responsible for the operating system?",
+                options: ["Only the cloud provider", "Only the user", "Both share responsibility", "Third-party vendor"],
+                correct: 1,
+                explanation: "In IaaS, the user is responsible for the operating system and above (applications, interface), while the provider manages the hypervisor and infrastructure below."
+            },
+            {
+                category: "Security & SLA",
+                question: "In the SaaS model, who manages the hypervisor?",
+                options: ["The user", "The cloud service provider", "Both equally", "Neither"],
+                correct: 1,
+                explanation: "In SaaS, the cloud service provider manages everything from the hypervisor down to the local infrastructure, while the user only interacts with the interface."
+            },
+            {
+                category: "Security & SLA",
+                question: "Which of the following is a user security concern in cloud computing?",
+                options: ["Hardware maintenance", "Data center cooling", "Potential loss of control/ownership of data", "Network cable management"],
+                correct: 2,
+                explanation: "Potential loss of control/ownership of data is a major user security concern, along with data integration, privacy enforcement, and encryption."
+            },
+            {
+                category: "Security & SLA",
+                question: "What is data remanence?",
+                options: ["Data transfer speed", "Data remaining after de-provisioning", "Data encryption method", "Data backup frequency"],
+                correct: 1,
+                explanation: "Data remanence refers to data that remains after de-provisioning, which is a security concern for cloud users."
+            },
+            {
+                category: "Security & SLA",
+                question: "What is multi-tenancy in cloud computing?",
+                options: ["Multiple buildings for data centers", "Multiple users sharing the same infrastructure", "Multiple cloud providers", "Multiple network connections"],
+                correct: 1,
+                explanation: "Multi-tenancy refers to multiple users (tenants) sharing the same cloud infrastructure, raising concerns about data isolation."
+            },
+
+            // General Cloud Concepts
+            {
+                category: "General Concepts",
+                question: "When was AWS launched?",
+                options: ["2004", "2006", "2008", "2010"],
+                correct: 1,
+                explanation: "AWS (Amazon Web Services) IaaS cloud computing services were launched in 2006."
+            },
+            {
+                category: "General Concepts",
+                question: "How many countries used AWS in 2010?",
+                options: ["50", "100", "190", "200"],
+                correct: 3,
+                explanation: "Businesses in 190 countries used AWS in 2010."
+            },
+            {
+                category: "General Concepts",
+                question: "What are the three main service models in cloud computing?",
+                options: ["Public, Private, Hybrid", "IaaS, PaaS, SaaS", "Compute, Storage, Network", "AWS, Azure, Google Cloud"],
+                correct: 1,
+                explanation: "The three main service models are Infrastructure-as-a-Service (IaaS), Platform-as-a-Service (PaaS), and Software-as-a-Service (SaaS)."
+            }
+        ];
+
+        // Quiz State
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let currentMode = 'practice';
+        let quizSubmitted = false;
+
+        function startQuiz(mode) {
+            currentMode = mode;
+            document.getElementById('mode-selection').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('results-screen').classList.add('hidden');
+            
+            // Reset state
+            currentQuestion = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            quizSubmitted = false;
+            
+            updateProgress();
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            
+            // Update header info
+            document.getElementById('question-number').textContent = `Question ${currentQuestion + 1}/${questions.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+            
+            // Render options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                const isSelected = userAnswers[currentQuestion] === index;
+                const isAnswered = userAnswers[currentQuestion] !== null;
+                const isCorrect = index === q.correct;
+                
+                let classes = 'option-card w-full text-left p-4 rounded-xl border-2 bg-gray-900/50 flex items-center gap-4 ';
+                
+                if (currentMode === 'practice' && isAnswered) {
+                    if (isCorrect) {
+                        classes += 'correct ';
+                    } else if (isSelected && !isCorrect) {
+                        classes += 'incorrect ';
+                    } else {
+                        classes += 'border-gray-700 opacity-50 ';
+                    }
+                    classes += 'disabled cursor-not-allowed ';
+                } else if (isSelected) {
+                    classes += 'selected ';
+                } else {
+                    classes += 'border-gray-700 hover:border-gray-600 ';
+                }
+                
+                button.className = classes;
+                button.innerHTML = `
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold flex-shrink-0 ${
+                        isSelected ? 'bg-primary-500 text-white' : 'bg-gray-800 text-gray-400'
+                    } ${currentMode === 'practice' && isAnswered && isCorrect ? 'bg-green-500' : ''} ${
+                        currentMode === 'practice' && isAnswered && isSelected && !isCorrect ? 'bg-red-500' : ''
+                    }">
+                        ${String.fromCharCode(65 + index)}
+                    </div>
+                    <span class="text-gray-200">${option}</span>
+                `;
+                
+                button.onclick = () => selectOption(index);
+                button.disabled = currentMode === 'practice' && isAnswered;
+                optionsContainer.appendChild(button);
+            });
+            
+            // Handle explanation panel
+            const explanationPanel = document.getElementById('explanation-panel');
+            if (currentMode === 'practice' && userAnswers[currentQuestion] !== null) {
+                explanationPanel.classList.remove('hidden');
+                document.getElementById('explanation-text').textContent = q.explanation;
+            } else {
+                explanationPanel.classList.add('hidden');
+            }
+            
+            // Update navigation buttons
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+            document.getElementById('next-btn').textContent = 
+                currentQuestion === questions.length - 1 ? 'Finish Quiz' : 'Next Question';
+            document.getElementById('next-btn').disabled = 
+                currentMode === 'exam' && userAnswers[currentQuestion] === null;
+        }
+
+        function selectOption(index) {
+            if (userAnswers[currentQuestion] !== null && currentMode === 'practice') return;
+            
+            userAnswers[currentQuestion] = index;
+            renderQuestion();
+            updateProgress();
+            
+            // Auto-advance in practice mode after short delay if correct
+            if (currentMode === 'practice') {
+                setTimeout(() => {
+                    if (currentQuestion < questions.length - 1) {
+                        // Don't auto-advance, let user see explanation
+                    }
+                }, 1500);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion === questions.length - 1) {
+                showResults();
+            } else {
+                currentQuestion++;
+                renderQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            const correct = userAnswers.filter((a, i) => a === questions[i].correct).length;
+            const percentage = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+            
+            document.getElementById('progress-text').textContent = `${answered}/${questions.length}`;
+            document.getElementById('score-text').textContent = `${percentage}%`;
+            document.getElementById('progress-bar').style.width = `${(answered / questions.length) * 100}%`;
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            
+            const correct = userAnswers.filter((a, i) => a === questions[i].correct).length;
+            const incorrect = userAnswers.filter((a, i) => a !== null && a !== questions[i].correct).length;
+            const percentage = Math.round((correct / questions.length) * 100);
+            
+            document.getElementById('final-score').textContent = `${percentage}%`;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('incorrect-count').textContent = incorrect;
+            document.getElementById('total-count').textContent = questions.length;
+            
+            let message = '';
+            if (percentage >= 90) message = 'Outstanding! You have mastered cloud infrastructure concepts!';
+            else if (percentage >= 80) message = 'Great job! You have a solid understanding of the material.';
+            else if (percentage >= 70) message = 'Good work! Review the topics you missed and try again.';
+            else message = 'Keep practicing! Review Chapter 3 and attempt the quiz again.';
+            
+            document.getElementById('result-message').textContent = message;
+        }
+
+        function restartQuiz() {
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('mode-selection').classList.remove('hidden');
+        }
+
+        function reviewAnswers() {
+            currentMode = 'practice';
+            currentQuestion = 0;
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('quiz-container').classList.contains('hidden')) return;
+            
+            if (e.key >= '1' && e.key <= '4') {
+                const index = parseInt(e.key) - 1;
+                if (index < questions[currentQuestion].options.length) {
+                    selectOption(index);
+                }
+            } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+                if (userAnswers[currentQuestion] !== null || currentMode === 'practice') {
+                    nextQuestion();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                previousQuestion();
+            }
+        });
+    </script>
+</body>
+</html>
